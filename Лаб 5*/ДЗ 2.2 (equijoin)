@@ -1,0 +1,20 @@
+USE company;
+SELECT 
+orders.orders_id AS 'Orders ID',
+product.product_name AS 'Product Name',
+product.category AS 'Product Category',
+invoice.invoice_id AS 'Invoice ID',
+invoice.transaction_moment AS 'Transaction Moment',
+customer.last_name AS 'Customer Last Name',
+customer.first_name AS 'Customer First Name',
+employee.last_name AS 'Employee Last Name',
+employee.first_name AS 'Employee First Name'
+FROM orders, product, invoice, customer, employee, department
+WHERE orders.product_id        = product.product_id
+  AND orders.invoice_id        = invoice.invoice_id
+  AND invoice.customer_id      = customer.customer_id
+  AND invoice.employee_id      = employee.employee_id
+  AND employee.department_id   = department.department_id
+  AND department.department_name = 'Mercury'
+  AND orders.order_datetime BETWEEN '2023-07-01' AND '2023-10-01'
+ORDER BY orders.orders_id;
