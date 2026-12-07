@@ -1,4 +1,4 @@
--- (the result equal to INNER JOIN)
+-- the result equal to INNER JOIN
 USE company;
 SELECT 
 orders.orders_id AS 'Orders ID',
