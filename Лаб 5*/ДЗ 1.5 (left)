@@ -1,0 +1,15 @@
+USE company;
+SELECT 
+orders.orders_id AS 'Orders ID',
+product.product_name AS 'Product Name',
+product.category AS 'Product Category',
+invoice.invoice_id AS 'Invoice ID',
+invoice.transaction_moment AS 'Transaction Moment',
+customer.last_name AS 'Customer Last Name',
+customer.first_name AS 'Customer First Name'
+FROM orders
+LEFT JOIN product  ON orders.product_id   = product.product_id
+LEFT JOIN invoice  ON orders.invoice_id   = invoice.invoice_id
+LEFT JOIN customer ON invoice.customer_id = customer.customer_id
+WHERE customer.customer_id IS NOT NULL
+ORDER BY orders.orders_id;
