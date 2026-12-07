@@ -9,4 +9,5 @@ join invoice i using (invoice_id)
 join customer c using (customer_id)
 join product p using (product_id)
 group by c.customer_id, c.last_name, c.first_name
-order by `Tota
+order by `Total Amount` desc
+limit 10;
