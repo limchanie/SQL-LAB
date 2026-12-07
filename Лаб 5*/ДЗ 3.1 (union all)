@@ -1,0 +1,24 @@
+USE company;
+
+SELECT
+c.customer_id AS 'Customer ID',
+c.last_name AS 'Last Name',
+c.first_name AS 'First Name',
+i.invoice_id AS 'Invoice ID',
+i.transaction_moment AS 'Transaction Moment'
+FROM customer AS c
+LEFT JOIN invoice AS i ON c.customer_id = i.customer_id
+
+UNION ALL
+
+SELECT
+c.customer_id,
+c.last_name,
+c.first_name,
+i.invoice_id,
+i.transaction_moment
+FROM invoice AS i
+LEFT JOIN customer AS c ON i.customer_id = c.customer_id
+WHERE c.customer_id IS NULL
+
+ORDER BY `Invoice ID`;
