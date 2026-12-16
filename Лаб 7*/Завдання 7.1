@@ -1,6 +1,10 @@
-USE company;
 SELECT
-lpad(employee_id, 5, '0') as 'Employee ID',
-concat_ws(" ", last_name, first_name) as 'Full name',
-concat(lower(first_name),".",lower(last_name), "@company.com" ) as 'email'
-from employee;
+    first_name AS 'First name',
+    last_name  AS 'Last name',
+    position   AS 'Position',
+    rate       AS 'Rate',
+    (SELECT ROUND(AVG(rate), 2) FROM employee)          AS 'Average rate',
+    ROUND(rate - (SELECT AVG(rate) FROM employee), 2)   AS 'Difference'
+FROM employee
+WHERE rate > (SELECT AVG(rate) FROM employee)
+ORDER BY rate DESC;
